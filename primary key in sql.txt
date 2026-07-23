@@ -1,0 +1,166 @@
+SELECT c.first_name, c.last_name, o.order_id, o.order_date, o.total_amount
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+WHERE c.customer_id = 101;
+
+SELECT c.first_name, o.order_id, o.order_date
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+WHERE c.address = 'Hyderabad';
+
+SELECT p.product_id, p.name, c.category_name
+FROM Products p
+JOIN Categories c
+ON p.category_id = c.category_id;
+
+SELECT cu.first_name, p.name, p.description, oi.quantity
+FROM Customers cu
+JOIN Orders o
+ON cu.customer_id = o.customer_id
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+JOIN Products p
+ON oi.product_id = p.product_id
+WHERE cu.customer_id = 101;
+
+SELECT o.order_id, p.name, oi.quantity, o.total_amount
+FROM Orders o
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+JOIN Products p
+ON oi.product_id = p.product_id;
+
+SELECT p.name, SUM(oi.quantity) AS Total_Items
+FROM Products p
+JOIN Order_Items oi
+ON p.product_id = oi.product_id
+GROUP BY p.name;
+
+SELECT c.first_name, c.last_name, o.total_amount
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+ORDER BY o.total_amount DESC
+LIMIT 1;
+
+SELECT DISTINCT c.first_name, c.last_name
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+WHERE oi.product_id = 1;
+
+SELECT p.name,
+SUM(oi.quantity * oi.item_price) AS Revenue
+FROM Products p
+JOIN Order_Items oi
+ON p.product_id = oi.product_id
+GROUP BY p.name;
+
+SELECT c.category_name,
+p.name,
+SUM(oi.quantity) AS TotalSold
+FROM Categories c
+JOIN Products p
+ON c.category_id = p.category_id
+JOIN Order_Items oi
+ON p.product_id = oi.product_id
+GROUP BY c.category_name, p.name
+ORDER BY TotalSold DESC;
+
+SELECT o.order_id,
+p.name,
+oi.quantity
+FROM Orders o
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+JOIN Products p
+ON oi.product_id = p.product_id;
+
+SELECT c.first_name,
+AVG(oi.quantity) AS Average_Items
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+GROUP BY c.first_name;
+
+SELECT c.customer_id,
+c.first_name
+FROM Customers c
+LEFT JOIN Orders o
+ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+
+SELECT o.order_id,
+c.first_name,
+SUM(oi.quantity) AS TotalItems
+FROM Orders o
+JOIN Customers c
+ON o.customer_id = c.customer_id
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+GROUP BY o.order_id, c.first_name
+HAVING SUM(oi.quantity) > 5;
+
+SELECT c.category_name,
+SUM(oi.quantity) AS ProductsSold
+FROM Categories c
+JOIN Products p
+ON c.category_id = p.category_id
+JOIN Order_Items oi
+ON p.product_id = oi.product_id
+GROUP BY c.category_name;
+
+SELECT o.order_id,
+o.order_date,
+p.name
+FROM Orders o
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+JOIN Products p
+ON oi.product_id = p.product_id
+WHERE o.order_date >= CURDATE() - INTERVAL 30 DAY;
+
+SELECT DISTINCT p.product_id,
+p.name
+FROM Products p
+JOIN Order_Items oi
+ON p.product_id = oi.product_id
+WHERE p.stock_quantity = 0;
+
+SELECT p.product_id,
+p.name
+FROM Products p
+LEFT JOIN Order_Items oi
+ON p.product_id = oi.product_id
+LEFT JOIN Orders o
+ON oi.order_id = o.order_id
+WHERE o.order_date < CURDATE() - INTERVAL 6 MONTH
+OR o.order_date IS NULL;
+
+SELECT c.first_name,
+c.last_name,
+o.order_id,
+o.total_amount
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+WHERE o.total_amount > 5000;
+
+SELECT c.customer_id,
+c.first_name,
+c.last_name,
+SUM(oi.quantity * oi.item_price) AS TotalSales
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+JOIN Order_Items oi
+ON o.order_id = oi.order_id
+GROUP BY c.customer_id,
+c.first_name,
+c.last_name;
